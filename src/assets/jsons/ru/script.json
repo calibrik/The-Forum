@@ -1590,7 +1590,7 @@
                     },
                     {
                         "storyline": {
-                            "content": "Помню, в школе я ходил на пару уроков программирования и узнал кое-что о вебдеве и немного о кибераттаках, типа фишинга.",
+                            "content": "Помню, в школе я ходил на пару уроков программирования и узнал кое-что о вебдеве и немного о кибератаках, типа фишинга.",
                             "speed": "fast",
                             "delim": "",
                             "typingBoxId": "nar1"
@@ -1617,7 +1617,7 @@
                     },
                     {
                         "storyline": {
-                            "content": "Как всегда со своим покровительственным херней типа \"ууу, #main_hero, мы можем помочь тебе, если тебе тяжело\", но я знал, что за моей спиной они все надо мной ржут.",
+                            "content": "Как всегда со своей покровительственной херней типа \"ууу, #main_hero, мы можем помочь тебе, если тебе тяжело\", но я знал, что за моей спиной они все надо мной ржут.",
                             "speed": "fast",
                             "delim": " ",
                             "typingBoxId": "nar1"
@@ -1626,7 +1626,7 @@
                     },
                     {
                         "storyline": {
-                            "content": "Да, я их насквозь видел, этих фейковых, скользких уёбков.",
+                            "content": "Я их насквозь видел, этих фейковых, скользких уёбков.",
                             "speed": "fast",
                             "delim": " ",
                             "typingBoxId": "nar1"
@@ -1994,7 +1994,7 @@
     },
     {
         "storyline": {
-            "content": "Неважно, они увидят, я абсолютно точно могу это сделать.",
+            "content": "Неважно, они увидят, я абсолютно точно могу это провернуть.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -2087,7 +2087,7 @@
     },
     {
         "storyline": {
-            "content": "Как я это сделаю?",
+            "content": "Как я вообще могу это сделать?",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -2096,7 +2096,7 @@
     },
     {
         "storyline": {
-            "content": "Быстрый поиск по фишингу показывает, что хакеры присылают фейковые экраны входа, и люди ведутся.",
+            "content": "Быстрый поиск по фишингу показывает, что хакеры просто присылают фейковые экраны входа, и люди ведутся.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -2132,7 +2132,7 @@
     },
     {
         "storyline": {
-            "content": "ну да, он, наверное, что-то заподозрит.",
+            "content": "ну да, он наверно что-то заподозрит.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -2141,7 +2141,7 @@
     },
     {
         "storyline": {
-            "content": "Ну, эээм",
+            "content": "Ну, эээээ",
             "speed": "fast",
             "delim": "\n\n",
             "typingBoxId": "nar1"
@@ -2195,7 +2195,7 @@
     },
     {
         "storyline": {
-            "content": "Мне нужно его подловить!",
+            "content": "Мне нужно его забайтить!",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -2204,7 +2204,7 @@
     },
     {
         "storyline": {
-            "content": "Типа, скажу ему, что он выиграл 300 баксов в розыгрыше, и чтобы получить их, ему нужно всего лишь кликнуть по ссылке.",
+            "content": "Типа, скажу ему, что он выиграл 5000 рублей в розыгрыше, и чтобы получить их, ему нужно всего лишь кликнуть по ссылке.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -2213,7 +2213,7 @@
     },
     {
         "storyline": {
-            "content": "Да, это пиздец как тупо.",
+            "content": "Ладно, это пиздец как тупо.",
             "speed": "fast",
             "delim": "\n\n",
             "typingBoxId": "nar1"
@@ -2231,7 +2231,7 @@
     },
     {
         "storyline": {
-            "content": "Ты этой хуйнёй даже бабушку не зафишишь.",
+            "content": "Ты этой хуйней даже свою бабушку не наебешь.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -2240,7 +2240,7 @@
     },
     {
         "storyline": {
-            "content": "Или что если",
+            "content": "А что если",
             "speed": "fast",
             "delim": "\n\n",
             "typingBoxId": "nar1"
@@ -2258,7 +2258,7 @@
     },
     {
         "storyline": {
-            "content": "Я пожалуюсь ему на пост, который нужно удалить, но это будет не настоящий пост.",
+            "content": "Я зарепорчу ему пост, который нужно удалить, но это будет не настоящий пост.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -2353,7 +2353,7 @@
     },
     {
         "storyline": {
-            "content": "И вдруг его перекинет на фейковый экран входа с сообщением вроде \"ваша сессия истекла, войдите снова\".",
+            "content": "И потом его перекинет на фейковый экран входа с сообщением вроде \"ваша сессия истекла, войдите снова\".",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -2427,7 +2427,7 @@
     },
     {
         "storyline": {
-            "content": "И бум, его данные у меня.",
+            "content": "И бум, его пароль у меня.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -2449,7 +2449,7 @@
     },
     {
         "storyline": {
-            "content": "Он даже не поймёт, что его данные украли!",
+            "content": "Он даже не поймёт, что его пароль украли!",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -2584,7 +2584,7 @@
     },
     {
         "storyline": {
-            "content": "Эээээ, как мне создать страницу?",
+            "content": "Эээээ, как создать страницу?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -2597,7 +2597,7 @@
     },
     {
         "storyline": {
-            "content": "Кажется, я что-то ещё помню.",
+            "content": "Я вроде что-то ещё помню.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -2608,7 +2608,7 @@
     {
         "action": {
             "vimTypeAction": {
-                "content": "include { useState } from \"react\";\ninclude { useNavigate } from \"react-router\";\n\nexport const PostPage = () => {\n    const navigate = useNavigate();\n    const [isMenuOpen, setIsMenuOpen] = useState(false);\n\n    return (\n        <box class=\"postContainer\">\n            <box class=\"returnContainer\">\n                <button onclick={() => navigate(-1)}>← back</button>\n            </box>\n            <box class=\"authorContainer\">\n                <text class=\"username\">f/zero</text>\n                <text class=\"subforumName\">u/fake_op</text>\n            </box>\n            <box class=\"menuWrapper\">\n                <button onclick={() => setIsMenuOpen(prev => !prev)}>⋯</button>\n                {!isMenuOpen ? (\n                    <button onclick={navigate(\"/login?expired=true\")}>Delete</button>\n                ) : null}\n            </box>\n            <h1 class=\"postTitle\">zero is mid af, spearhead should've stuck to the cyberdivers. anyone who likes zero should play other games to acquire a better taste.\n\nmods are gonna delete this post, because they are powertripping losers who ban anyone with an opinion. delete this post, i dare u, prove me right.</h1>\n            <paragraph class=\"postContent\">zero is the worst game oat</paragraph>\n            <box class=\"reactions\">\n                <text>3 likes</text>\n                <text>0 comments</text>\n                <text>0 views</text>\n            </box>\n        </box>\n    );\n};"
+                "content": "include { useState } from \"react\";\ninclude { useNavigate } from \"react-router\";\n\nexport const PostPage = () => {\n    const navigate = useNavigate();\n    const [isMenuOpen, setIsMenuOpen] = useState(false);\n\n    return (\n        <box class=\"postContainer\">\n            <box class=\"returnContainer\">\n                <button onclick={() => navigate(-1)}>← back</button>\n            </box>\n            <box class=\"authorContainer\">\n                <text class=\"username\">f/zero</text>\n                <text class=\"subforumName\">u/fake_op</text>\n            </box>\n            <box class=\"menuWrapper\">\n                <button onclick={() => setIsMenuOpen(prev => !prev)}>⋯</button>\n                {!isMenuOpen ? (\n                    <button onclick={navigate(\"/login?expired=true\")}>Delete</button>\n                ) : null}\n            </box>\n            <h1 class=\"postTitle\">zero — полная хуйня, спирхед не должны были бросать сайбердайверс. всем, кому нравится зеро, стоит поиграть в другие игры, чтобы обзавестись нормальным вкусом.\n\nмодеры удалят этот пост, потому что они долбаебы с синдромом вахтера, которые банят всех с собственным мнением. удалите этот пост, докажите, что я прав.</h1>\n            <paragraph class=\"postContent\">zero — худшая игра за все время</paragraph>\n            <box class=\"reactions\">\n                <text>3 likes</text>\n                <text>0 comments</text>\n                <text>0 views</text>\n            </box>\n        </box>\n    );\n};"
             }
         },
         "isActionAwait": true,
@@ -2630,7 +2630,7 @@
     },
     {
         "storyline": {
-            "content": "Не думаю, что это вообще работает.",
+            "content": "Я не думаю, что это вообще запустится.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -2640,7 +2640,7 @@
     },
     {
         "storyline": {
-            "content": "Ладно, думаю, я просто спрошу у ИИ.",
+            "content": "Ладно, я наверно просто спрошу у ИИ.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -2653,7 +2653,7 @@
     },
     {
         "storyline": {
-            "content": "Нет, не для вайб-кодинга, я просто спрошу у него",
+            "content": "Нет, это не вайб-кодинг, я просто спрошу у него",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -2671,7 +2671,7 @@
     },
     {
         "storyline": {
-            "content": "ну ты понял",
+            "content": "ну типа",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -2689,7 +2689,7 @@
     },
     {
         "storyline": {
-            "content": "общие указания.",
+            "content": "общие рекомендации.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -2698,7 +2698,7 @@
     },
     {
         "storyline": {
-            "content": "Какой-нибудь шаблонный код для начала, типа того.",
+            "content": "Какой-нибудь шаблонный код чтобы начать с чего-то, типа того.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -2944,7 +2944,7 @@
                     },
                     {
                         "storyline": {
-                            "content": "вот оно.",
+                            "content": "а, вот как.",
                             "speed": "fast",
                             "delim": "",
                             "typingBoxId": "nar1",
@@ -2985,7 +2985,7 @@
     },
     {
         "storyline": {
-            "content": "Не так уж сложно, а?",
+            "content": "Не так уж сложно в целом?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -2998,7 +2998,7 @@
     },
     {
         "storyline": {
-            "content": "Теперь остальные...",
+            "content": "Теперь все остальное...",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -3362,7 +3362,7 @@
     },
     {
         "storyline": {
-            "content": "Теперь надо просто обмануть sillygoose228.",
+            "content": "Теперь надо просто забайтить sillygoose228.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -3434,7 +3434,7 @@
             }
         },
         "isActionAwait": true,
-        "hint": "Найдите 'sillygoose228' через поиск",
+        "hint": "Найдите 'Sillygoose228' через поиск",
         "offset": ">"
     },
     {
@@ -3470,7 +3470,7 @@
     },
     {
         "storyline": {
-            "content": "Ты, может, пока не видишь, но в моём никнейме минимум 3 скрытых смысла и 5 отсылок к 3 разным произведениям.",
+            "content": "Ты, может, пока этого не видишь, но в моём никнейме минимум 3 скрытых смысла и 5 отсылок к 3 разным произведениям.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -3479,7 +3479,7 @@
     },
     {
         "storyline": {
-            "content": "Я потратил на это, наверное, целый день.",
+            "content": "Я потратил целый день, придумывая его.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -3489,7 +3489,7 @@
     },
     {
         "storyline": {
-            "content": "В общем, теперь надо отправить ему сообщение.",
+            "content": "Короче, теперь надо отправить ему сообщение.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -3542,7 +3542,7 @@
     },
     {
         "storyline": {
-            "content": "Ок, значит, будет так, эээ",
+            "content": "Я ему напишу как-нибудь вот так",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -3565,7 +3565,7 @@
     {
         "deleteTextFromTypingBox": {
             "typingBoxId": "nar1",
-            "symbolsCount": 50,
+            "symbolsCount": 45,
             "speed": 30
         },
         "offset": "+=0.5"
@@ -3591,14 +3591,14 @@
     {
         "deleteTextFromTypingBox": {
             "typingBoxId": "nar1",
-            "symbolsCount": 60,
+            "symbolsCount": 76,
             "speed": 30
         },
         "offset": "+=0.5"
     },
     {
         "storyline": {
-            "content": "Нет, звучит так тупо, он точно меня раскусит.",
+            "content": "Нет, это звучит так тупо, он точно меня раскусит.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -3607,7 +3607,7 @@
     },
     {
         "storyline": {
-            "content": "Нет, надо просто, типа",
+            "content": "Надо просто, типа",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -3626,14 +3626,14 @@
     {
         "deleteTextFromTypingBox": {
             "typingBoxId": "nar1",
-            "symbolsCount": 40,
+            "symbolsCount": 51,
             "speed": 30
         },
         "offset": "+=0.5"
     },
     {
         "storyline": {
-            "content": "Неееет, зачем \"уважаемый\"?",
+            "content": "Нееее, почему \"уважаемый\"?",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -3642,7 +3642,7 @@
     },
     {
         "storyline": {
-            "content": "Мы же даже не знакомы.",
+            "content": "Это звучит так, как будто я ему эмейл пишу.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -3670,14 +3670,14 @@
     {
         "deleteTextFromTypingBox": {
             "typingBoxId": "nar1",
-            "symbolsCount": 20,
+            "symbolsCount": 24,
             "speed": 30
         },
         "offset": "+=0.5"
     },
     {
         "storyline": {
-            "content": "Нет, нет, ещё проще, просто отправлю ему ссылку на пост.",
+            "content": "Не не, ещё проще, просто отправлю ему ссылку на пост.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -3686,7 +3686,7 @@
     },
     {
         "storyline": {
-            "content": "Да, так пойдёт, он точно ничего не заподозрит!",
+            "content": "Да, так он точно ничего не заподозрит!",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -3715,7 +3715,7 @@
     },
     {
         "storyline": {
-            "content": "Блин, он знает, мне конец.",
+            "content": "Блять, он понял, мне конец.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -3759,7 +3759,7 @@
     },
     {
         "storyline": {
-            "content": "Да, кажется, я сохранил.",
+            "content": "Кажется, я это спас.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -3772,7 +3772,7 @@
     },
     {
         "storyline": {
-            "content": "Он не узнает, что его ждёт.",
+            "content": "Он не знает, что его ждёт.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -3791,7 +3791,7 @@
     },
     {
         "storyline": {
-            "content": "Теперь ждём.",
+            "content": "Теперь мы ждём.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -3819,7 +3819,7 @@
     },
     {
         "storyline": {
-            "content": "Кажется, это занимает больше времени, чем должно, нет?",
+            "content": "Почему так долго?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -3848,7 +3848,7 @@
     },
     {
         "storyline": {
-            "content": "Блин, он наверняка уже на меня жалуется.",
+            "content": "Он наверняка уже на меня жалуется.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar3",
@@ -3878,7 +3878,7 @@
     },
     {
         "storyline": {
-            "content": "Проверить, как там продвижение?",
+            "content": "Проверить, как там это продвигается?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar5",
@@ -3893,7 +3893,7 @@
     },
     {
         "storyline": {
-            "content": "Или просто дать ему сделать своё дело?",
+            "content": "Или просто дать ему больше времени?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar6",
@@ -3923,7 +3923,7 @@
     },
     {
         "storyline": {
-            "content": "Он, наверное, уже натравил на меня админов, блин.",
+            "content": "Он наверно уже натравил на меня админов.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar8",
@@ -4111,7 +4111,7 @@
     },
     {
         "storyline": {
-            "content": "о боже, бро",
+            "content": "о боже, нахуй",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -4129,7 +4129,7 @@
     },
     {
         "storyline": {
-            "content": "насколько жалким и тупым может быть один человек?",
+            "content": "насколько кринжовым и ванильным может быть этот человек?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4166,7 +4166,7 @@
     },
     {
         "storyline": {
-            "content": "БЛИН.",
+            "content": "СУКА.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1"
@@ -4185,7 +4185,7 @@
     },
     {
         "storyline": {
-            "content": "Я ВСЁ ПРОСРАЛ.",
+            "content": "Я ПРОЕБАЛСЯ.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4241,7 +4241,7 @@
     },
     {
         "storyline": {
-            "content": "Хотя у меня уже есть его данные, он может понять, что происходит, и сменить пароль.",
+            "content": "Хотя у меня уже есть его пароль, он может понять, что происходит, и сменить его.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4254,7 +4254,7 @@
     },
     {
         "storyline": {
-            "content": "Надо убедить его, что всё в порядке.",
+            "content": "Мне надо убедить его, что всё в порядке.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -4312,7 +4312,7 @@
     },
     {
         "storyline": {
-            "content": "Ебаный кланкер дал мне дерьмовый код.",
+            "content": "Ебаный ии дал мне хуевый код.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4391,7 +4391,7 @@
     },
     {
         "storyline": {
-            "content": "Блять, похоже, меня тут вычислили.",
+            "content": "Блять, похоже, меня вычислили.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar3",
@@ -4421,7 +4421,7 @@
     },
     {
         "storyline": {
-            "content": "Или почему я жалуюсь, хотя даже не подписан?",
+            "content": "Или почему я его репорчу, хотя я даже не подписан?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar5",
@@ -4436,7 +4436,7 @@
     },
     {
         "storyline": {
-            "content": "Блин, я даже забыл подписаться на ебаный саб zero!",
+            "content": "Блин, я даже забыл подписаться на ебаный саб зеро!",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar6",
@@ -4451,7 +4451,7 @@
     },
     {
         "storyline": {
-            "content": "Да, похоже, мне здесь конец.",
+            "content": "Да, похоже мне пиздец.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar7",
@@ -4466,7 +4466,7 @@
     },
     {
         "storyline": {
-            "content": "Мужик, какого хуя я вообще всё это начал, бляяя.",
+            "content": "Нахуя я вообще всё это начал, бляяя.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar8",
@@ -4511,7 +4511,7 @@
     },
     {
         "storyline": {
-            "content": "Просто скажи что-нибудь, блин, почему так долго?",
+            "content": "Просто скажи что-нибудь, блять, почему так долго печатаешь?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4557,7 +4557,7 @@
     },
     {
         "storyline": {
-            "content": "господи, бро, я тут с ума сходил, а он просто не спеша писал ЭТО?",
+            "content": "боже блять, я тут с ума сходил, а он просто писал вот ЭТО?",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4607,7 +4607,7 @@
     },
     {
         "storyline": {
-            "content": "Мне надо выйти и войти как он, а потом забрать саб.",
+            "content": "Мне надо выйти и войти на его акк, а потом забрать саб.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -4632,7 +4632,7 @@
     },
     {
         "storyline": {
-            "content": "Теперь надо снять всех модераторов с сабфорума zero и передать права на мой аккаунт.",
+            "content": "Теперь мне надо снять всех модераторов с сабфорума zero и передать админку на мой аккаунт.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4683,7 +4683,7 @@
     },
     {
         "storyline": {
-            "content": "А теперь передать права мне.",
+            "content": "А теперь передать админку мне.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -4745,7 +4745,7 @@
     },
     {
         "storyline": {
-            "content": "Теперь надо вернуться и рассказать cyberdivers, что ключи у меня.",
+            "content": "Теперь надо вернуться и рассказать сайбердайверам, что ключи у меня.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -4958,7 +4958,7 @@
     },
     {
         "storyline": {
-            "content": "Ага, блять, сожжём этот сабфорум дотла.",
+            "content": "Ща мы сожжем этот сабфорум дотла.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -5008,7 +5008,7 @@
     },
     {
         "storyline": {
-            "content": "Дай-ка гляну саб zero.",
+            "content": "Дай-ка чекну саб zero.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -5056,7 +5056,7 @@
     },
     {
         "storyline": {
-            "content": "Ага, блять, полюбуйтесь.",
+            "content": "Ахуеть, посмотри на это.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -5069,7 +5069,7 @@
     },
     {
         "storyline": {
-            "content": "Я это сделал возможным!",
+            "content": "Это все из-за меня!",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5078,7 +5078,7 @@
     },
     {
         "storyline": {
-            "content": "Я, блять!",
+            "content": "Меня!",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5087,7 +5087,7 @@
     },
     {
         "storyline": {
-            "content": "Чувствую себя самым крутым человеком на свете.",
+            "content": "Чувствую себя самым крутым человеком на свете сейчас.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5096,7 +5096,7 @@
     },
     {
         "storyline": {
-            "content": "И теперь люди тоже это видят.",
+            "content": "И теперь другие люди тоже это видят.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1",
@@ -5298,7 +5298,7 @@
     },
     {
         "storyline": {
-            "content": "Что за хуйня?",
+            "content": "Че блять?",
             "speed": "slow",
             "delim": "",
             "typingBoxId": "nar1",
@@ -5434,7 +5434,7 @@
     },
     {
         "storyline": {
-            "content": "Мужик, пошли они все нахуй, эти пизды.",
+            "content": "Да пошли они все нахуй.",
             "speed": "slow",
             "delim": "",
             "typingBoxId": "nar1",
@@ -5705,7 +5705,7 @@
     },
     {
         "storyline": {
-            "content": "Мужик, это дерьмо пиздец тупое.",
+            "content": "Бля, это какая-то хуйня.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",
@@ -5737,7 +5737,7 @@
     },
     {
         "storyline": {
-            "content": "Я вложил 1000 часов пота в cyberdivers, взломал sillygoose228 и саб zero, хотя они ничего плохого не сделали, и зачем?",
+            "content": "Я вложил 1000 часов, потея в cyberdivers, взломал sillygoose228 и саб zero, хотя они ничего плохого не сделали, и почему?",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5746,7 +5746,7 @@
     },
     {
         "storyline": {
-            "content": "Потому что я хотел, блять, признания от друзей.",
+            "content": "Потому что я блять хотел признания от друзей.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5755,7 +5755,7 @@
     },
     {
         "storyline": {
-            "content": "Моих единственных \"друзей\", которые меня не уважают и не ценят, которые путают травлю с честностью и которые так же тупы, как и я.",
+            "content": "Моих единственных \"друзей\", которые меня не уважают и не ценят, которые путают буллинг с честностью и которые точно так же тупы, как и я.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5764,7 +5764,7 @@
     },
     {
         "storyline": {
-            "content": "И единственная причина, по которой я пытаюсь за них держаться, — у меня больше никого нет.",
+            "content": "И единственная причина, по которой я пытаюсь за них держаться, это то, что у меня больше никого нет.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5773,7 +5773,7 @@
     },
     {
         "storyline": {
-            "content": "Я потратил часы и часы, пытаясь убедить всех вокруг и себя самого, что я умелее их, умнее их и в целом лучше их, только чтобы получить эту власть.",
+            "content": "Я потратил час за часом, пытаясь убедить всех вокруг и себя самого, что я скиловее всех, умнее всех и в целом лучше всех, только чтобы получить эту силу.",
             "speed": "fast",
             "delim": "\n\n",
             "typingBoxId": "nar1"
@@ -5782,7 +5782,7 @@
     },
     {
         "storyline": {
-            "content": "Ту самую метафорическую корону, которая даёт статус и с которой никто ничего не может сделать.",
+            "content": "Эту метафорическую корону, которая даёт статус и неприкасаемый авторитет, с которым никто не может спорить.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5809,7 +5809,7 @@
     },
     {
         "storyline": {
-            "content": "Но другие тоже хотят быть сверху, поэтому они ткнут в ответ, и не успеешь оглянуться, как ты окружён раненными эго, которые прячутся, чтобы избежать следующего тычка.",
+            "content": "Но другие тоже хотят доминировать, поэтому они ткнут в ответ, и ты не успеешь понять, как ты будешь окружён задетыми эго, которые пытаются спрятаться, чтобы избежать следующего тычка.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5836,7 +5836,7 @@
     },
     {
         "storyline": {
-            "content": "И когда я увидел альтернативу — настоящие здоровые отношения на сабфоруме zero, где есть уважение и границы, — я просто подумал, что они притворяются.",
+            "content": "И когда я увидел альтернативу, настоящие здоровые отношения на сабфоруме zero, где есть уважение и границы, я просто подумал, что они притворяются.",
             "speed": "fast",
             "delim": "\n\n",
             "typingBoxId": "nar1"
@@ -5845,7 +5845,7 @@
     },
     {
         "storyline": {
-            "content": "Я так привык к этим играм власти, что всегда жду, когда упадёт вторая туфля, а если она не падает, я роняю её сам.",
+            "content": "Я так привык к этому культу силы, что я всегда жду подвоха, и если его нет, я его организую сам.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5854,7 +5854,7 @@
     },
     {
         "storyline": {
-            "content": "Поэтому я решил их уничтожить, исходя из предположения, что они просто слабые.",
+            "content": "Поэтому я решил их уничтожить, оправдываясь тем, что они просто слабые.",
             "speed": "fast",
             "delim": " ",
             "typingBoxId": "nar1"
@@ -5872,7 +5872,7 @@
     },
     {
         "storyline": {
-            "content": "Это пиздец как тупо, разве нет?",
+            "content": "Это какая-то хуйня, разве нет?",
             "speed": "fast",
             "delim": "\n\n",
             "typingBoxId": "nar1"
@@ -5967,7 +5967,7 @@
     },
     {
         "storyline": {
-            "content": "оу, вау.",
+            "content": "вау.",
             "speed": "fast",
             "delim": "",
             "typingBoxId": "nar1",

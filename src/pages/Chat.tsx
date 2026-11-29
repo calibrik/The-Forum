@@ -85,10 +85,10 @@ const Message: FC<IMessageProps> = (props) => {
     const [replyImage, setReplyImage] = useState<string | undefined>(undefined)
     let navigate = useNavigate();
 
-    const content: ReactNode = props.message.content.split(/(@[a-zA-Z0-9_]+)/g).map((part, index) =>
+    const content: ReactNode = props.message.content.split(/(@[a-zA-ZА-Яа-я0-9_]+)/g).map((part, index) =>
         part.startsWith("@") ? <span key={index} className={styles.ping}>{part}</span> : part
     );
-    const replyContent: ReactNode = props.replyTo?.content.split(/(@[a-zA-Z0-9_]+)/g).map((part, index) =>
+    const replyContent: ReactNode = props.replyTo?.content.split(/(@[a-zA-ZА-Яа-я0-9_]+)/g).map((part, index) =>
         part.startsWith("@") ? <span key={index} className={styles.ping}>{part}</span> : part
     );
     const isPinged = props.replyTo?.from == userState.userLoggedIn.current || props.message.content.includes(`@${userState.userLoggedIn.current}`);

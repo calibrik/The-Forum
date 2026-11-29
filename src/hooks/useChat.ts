@@ -48,9 +48,17 @@ export function useChat() {
             console.error(`No message with id ${messageRef}.`);
             return;
         }
-        chatHandle.current?.addTypingUser(template.from);
-        if (timeToType)
+        const activeHandle = chatHandle.current;
+        if (!activeHandle)
+            return;
+        activeHandle.addTypingUser(template.from);
+        if (timeToType) {
             await delay(timeToType);
+        }
+        if (!chatHandle.current || chatHandle.current !== activeHandle) {
+            activeHandle.removeTypingUser(template.from);
+            return;
+        }
         const message: IMessage = { ...template, timeSent: new Date(), isVisible: true };
         await db.messagesBuffer.put(message);
         chatHandle.current?.removeTypingUser(template.from);

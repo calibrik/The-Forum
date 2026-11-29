@@ -358,7 +358,7 @@ export function useStoryFuncs() {
         if (target.user !== userState.userLoggedIn.current)
             return false;
         if (target.level > 0) {
-            const location = (window.location.pathname + window.location.search).split('/').slice(0, target.level + 1).join('/');
+            const location = (decodeURIComponent(window.location.pathname + window.location.search)).split('/').slice(0, target.level + 1).join('/');
             const targetLocation = target.where.split('/').slice(0, target.level + 1).join('/');
             return location === targetLocation;
         }
@@ -519,7 +519,7 @@ export function useStoryFuncs() {
 
     async function createUser(nickname: string, password: string) {
         await bridge.exec(customizeStory, nickname);
-        await db.users.where("savedStoryId").aboveOrEqual(0).modify({ password: password, savedStoryId: 46 });//1 is orig
+        await db.users.where("savedStoryId").aboveOrEqual(0).modify({ password: password, savedStoryId: 1 });//1 is orig
         const createdAt = new Date();
         const chats = await db.chats.toArray();
         for (const chat of chats) {

@@ -60,7 +60,7 @@ export const Signup: FC<ISignupProps> = (_) => {
             setLoading(false);
             return;
         }
-        const nicknameRegex = /^[a-zA-Z0-9_]+$/
+        const nicknameRegex = /^[a-zA-ZА-Яа-я0-9_]+$/
         if (!nicknameRegex.test(nickname)) {
             nicknameInputRef.current?.setError(t("signup.error.nicknameFormat"));
             setLoading(false);
