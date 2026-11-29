@@ -152,6 +152,14 @@ describe("useStoryFuncs", () => {
             await db.story.bulkAdd([
                 { id: 1, action: { sendMessageAction: { messageRef: 2, timeToType: 0 } }, offset: ">" },
             ]);
+            await result.current._getChatHook!().setChatHandle({
+                setStringToType: vi.fn(),
+                addTypingUser: vi.fn(),
+                removeTypingUser: vi.fn(),
+                addMessage: vi.fn(),
+                getMessage: vi.fn(),
+                getId: () => "cyberdivers"
+            });
             await result.current._showStory!(1);
             await waitFor(async () => expect(await db.messagesBuffer.count()).toBe(1));
             vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"));

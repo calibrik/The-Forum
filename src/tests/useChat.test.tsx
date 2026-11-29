@@ -58,6 +58,8 @@ describe("useChat", () => {
                 wrapper: AllTheProvidersForMock
             });
             await db.messages.put({ id: 2, from: "user1", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false });
+            const handle = createHandle();
+            await result.current.setChatHandle(handle);
             await result.current.addMessageFromNPC(2);
             const messagesBuffer = await db.messagesBuffer.toArray();
             expect(messagesBuffer.length).toBe(1);
@@ -70,6 +72,8 @@ describe("useChat", () => {
                 wrapper: AllTheProvidersForMock
             });
             await db.messages.put({ id: 2, from: "user1", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false });
+            const handle = createHandle();
+            await result.current.setChatHandle(handle);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             const promise = result.current.addMessageFromNPC(2, 1);
             await vi.advanceTimersByTimeAsync(0);
@@ -91,6 +95,8 @@ describe("useChat", () => {
                 { id: 3, from: "user2", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false },
                 { id: 4, from: "user3", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false }
             ]);
+            const handle = createHandle();
+            await result.current.setChatHandle(handle);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
             const promises = [result.current.addMessageFromNPC(2, 2), result.current.addMessageFromNPC(3, 1), result.current.addMessageFromNPC(4, 0.5)];
             await vi.advanceTimersByTimeAsync(0);
@@ -115,6 +121,8 @@ describe("useChat", () => {
                 { id: 4, from: "user3", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false, isReply: 2 },
                 { id: 5, from: "user4", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false, isReply: 2 }
             ]);
+            const handle = createHandle();
+            await result.current.setChatHandle(handle);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             const promises = [result.current.addMessageFromNPC(2, 2), result.current.addMessageFromNPC(3, 1), result.current.addMessageFromNPC(4, 0.5), result.current.addMessageFromNPC(5, 3.5)];
             await vi.advanceTimersByTimeAsync(0);
@@ -126,6 +134,28 @@ describe("useChat", () => {
             expect(messagesBuffer.length).toBe(4);
             expect(messagesBuffer.find(m => m.from == "user4")?.isReply).toEqual(messagesBuffer.find(m => m.from == "user1")?.id);
             expect(messagesBuffer.find(m => m.from == "user3")?.isReply).toEqual(messagesBuffer.find(m => m.from == "user1")?.id);
+        });
+
+        test('addMessageFromNPC (handle changed)', async () => {
+            const { result } = renderHook(() => useChat(), {
+                wrapper: AllTheProvidersForMock
+            });
+            await db.messages.put({ id: 2, from: "user1", content: 'Hello, world!', chatId, timeSent: new Date(0), isVisible: false });
+            const handle = createHandle();
+            const otherHandle = createHandle();
+            await result.current.setChatHandle(handle);
+            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+            const promise = result.current.addMessageFromNPC(2, 1);
+            await vi.advanceTimersByTimeAsync(0);
+            expect(handle.addTypingUser).toHaveBeenCalledWith("user1");
+            await result.current.setChatHandle(otherHandle);
+            await vi.advanceTimersByTimeAsync(1000);
+            await promise;
+            const messagesBuffer = await db.messagesBuffer.toArray();
+            expect(messagesBuffer.length).toBe(0);
+            expect(handle.removeTypingUser).toHaveBeenCalledWith("user1");
+            expect(otherHandle.addMessage).not.toHaveBeenCalled();
+            expect(otherHandle.removeTypingUser).not.toHaveBeenCalled();
         });
     });
 });
