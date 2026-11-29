@@ -3,7 +3,8 @@ import styles from "../scss/chatMenu.module.scss";
 import { bridge, formatTime, getImageUrl, resolveChatView } from "../misc/utils";
 import { Dot } from "../components/Icons";
 import { useNavigate } from "react-router";
-import { useStory, useStoryInit } from "../providers/StoryProvider";
+import { useStory } from "../providers/StoryProvider";
+import { useStoryInit } from "../hooks/useStoryInit";
 import { db, type IChat, type IMessage } from "../misc/db";
 import { useUserState } from "../providers/UserAuth";
 import { HintHolder, useHintHolders } from "../components/HintHolder";
@@ -35,6 +36,8 @@ const Dialog: FC<IDialogProps> = (props) => {
         init();
     }, []);
 
+    const lastMessageContent = lastMessage?.isLink ? window.location.origin + lastMessage.content : lastMessage?.content;
+
     return (
         <div onClick={onClick} id={props.chat.id} className={styles.dialog}>
             <img src={getImageUrl(props.chat.imageName ?? "placeholder.png")} alt="" className={styles.pfp} />
@@ -43,7 +46,7 @@ const Dialog: FC<IDialogProps> = (props) => {
                 {lastMessage ?
                     <div className={styles.lastMessageDiv}>
                         {props.chat.isRead ? "" : <Dot className={styles.dot} />}
-                        <p className={`${styles.lastMessage} ${props.chat.isRead ? styles.read : ""}`}><span className={styles.from}>{lastMessage?.from ?? ""}: </span>{lastMessage?.content ?? ""}</p>
+                        <p className={`${styles.lastMessage} ${props.chat.isRead ? styles.read : ""}`}><span className={styles.from}>{lastMessage?.from ?? ""}: </span>{lastMessageContent ?? ""}</p>
                     </div>
                     : ""}
             </div>
@@ -59,6 +62,7 @@ export const ChatMenu: FC<IChatMenuProps> = () => {
     const userState = useUserState();
     let navigate = useNavigate();
     const { transferHints, setHintHolder } = useHintHolders();
+    const { t } = useStory();
 
     async function init() {
         if (!userState.isRealLoggedIn.current || userState.userLoggedIn.current === "") {
@@ -85,7 +89,7 @@ export const ChatMenu: FC<IChatMenuProps> = () => {
     return (
         <div className={styles.container}>
             <div className={styles.headerContainer}>
-                <h1 className={styles.header}>Chats</h1>
+                <h1 className={styles.header}>{t("chat.title")}</h1>
             </div>
             <div className={styles.dialogsContainer}>
                 {chats.map((chat) => (

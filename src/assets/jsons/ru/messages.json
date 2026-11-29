@@ -1,0 +1,885 @@
+[
+    {
+        "id": 1,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "у ботов какй-то безумно быстрый спавн, как блять ты вообще должен против них играть на d10"
+    },
+    {
+        "id": 2,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "скилл ишью лол"
+    },
+    {
+        "id": 3,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "соси"
+    },
+    {
+        "id": 4,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "просто возьми метасплойт 4 с реакт бустом, это не так сложно",
+        "isReply": 1
+    },
+    {
+        "id": 5,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "блин, ты такой умный, как я сам не додумался"
+    },
+    {
+        "id": 6,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "мне нужен 75 уровень, чтобы открыть метасплойт, а у меня щас 42",
+        "isReply": 4
+    },
+    {
+        "id": 7,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "тогда не играй против ботов, или снизь сложность, если не вывозишь"
+    },
+    {
+        "id": 8,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "spearhead надо занерфить этот спавн, они руинят игру"
+    },
+    {
+        "id": 9,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "да ты угараешь что ли, боты на д10 вообще слишком лёгкие, им скорее надо их сделать сложнее"
+    },
+    {
+        "id": 10,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "иди потренируйся на д1, бро, стрелять на лкм кстати"
+    },
+    {
+        "id": 11,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "иди потрогай траву, твой отец не вернётся домой, если ты потратишь ещё 100 часов в сайбердайверс"
+    },
+    {
+        "id": 12,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "дарова"
+    },
+    {
+        "id": 13,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "блять, это опять этот уёбок"
+    },
+    {
+        "id": 14,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "ты тупой еблан, мы из-за тебя проиграли контракт"
+    },
+    {
+        "id": 15,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "ты наконец-то научился играть?",
+        "isReply": 12
+    },
+    {
+        "id": 16,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "иди нахуй, ты убил меня раз 10 наверно, гандон"
+    },
+    {
+        "id": 17,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "чел ведёт себя так, будто ничего не случилось, иди нахуй"
+    },
+    {
+        "id": 18,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "братан, на ту последнию игру было больно смотреть, ты взял худшее лодаут против багов, это было даже не близко, лол"
+    },
+    {
+        "id": 19,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "бро спидраннил провал контракта"
+    },
+    {
+        "id": 20,
+        "chatId": "cyberdivers",
+        "from": "SmoothOperator",
+        "content": "этот нубас так выебывался своим скиллом и даже не смог зачистить репозиторий кальмаров, брууух"
+    },
+    {
+        "id": 21,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "я ловил жесткий испанский стыд, пока смотрел как ты играл, я бы реально застрелился на твоём месте",
+        "isReply": 12
+    },
+    {
+        "id": 22,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "ебать ахахха",
+        "isReply": 21
+    },
+    {
+        "id": 23,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "чел никому не нравится, кикните его отсюда уже"
+    },
+    {
+        "id": 24,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "вы видели новость про перенос длс для зеро?"
+    },
+    {
+        "id": 25,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "да, спирхеды не могут сделать новый контент даже для зеро, лол"
+    },
+    {
+        "id": 26,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "Игра зеро? Скорее зеро длс"
+    },
+    {
+        "id": 27,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "я заплачу тебе, чтобы ты больше никогда не шутил",
+        "isReply": 26
+    },
+    {
+        "id": 28,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "кринжанул",
+        "isReply": 26
+    },
+    {
+        "id": 29,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "по крайней мере это значит, что spearhead наконец услышали нас и делают что-то новое для сайбердайверс",
+        "isReply": 25
+    },
+    {
+        "id": 30,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "это вообще нихуя не значит, брух, они просто ничего не могут сделать",
+        "isReply": 29
+    },
+    {
+        "id": 31,
+        "chatId": "cyberdivers",
+        "from": "Three_Squids_In_A_Suit",
+        "content": "фаны зеро сейчас в депрессии"
+    },
+    {
+        "id": 32,
+        "chatId": "cyberdivers",
+        "from": "SmoothOperator",
+        "content": "может мы наконец получим бафф на ак 4.7.0",
+        "isReply": 29
+    },
+    {
+        "id": 33,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "ак 4.7.0 и так имба, ты просто не умеешь с ним играть, я легко зачищаю баг сурсы соло с ним, может, с вайб страйк стратагемом.",
+        "isReply": 32
+    },
+    {
+        "id": 34,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "вайб страйк поджигает твоих тиммейтов, это худший стратагем в игре, если ты, конечно, не долбаеб"
+    },
+    {
+        "id": 35,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "не будь ебланом и не стой прямо рядом с ним в следующий раз, может поможет, хз"
+    },
+    {
+        "id": 36,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "суть в том, что если ты не умеешь нормально пользоваться ак 4.7.0, то это твои проблемы",
+        "isReply": 32
+    },
+    {
+        "id": 37,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "я собираюсь хакнуть сабфорум зеро"
+    },
+    {
+        "id": 38,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "лол чё"
+    },
+    {
+        "id": 39,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "АХАХАХАХ"
+    },
+    {
+        "id": 40,
+        "chatId": "cyberdivers",
+        "from": "buggedFeature",
+        "content": "АХАХАХАХАХАХА"
+    },
+    {
+        "id": 41,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "ахахахах"
+    },
+    {
+        "id": 42,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "успокойся, мистер робот"
+    },
+    {
+        "id": 43,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "ты даже клавиатурой пользоваться не умеешь, чел, какой, блять, взлом"
+    },
+    {
+        "id": 44,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "тебе 13?"
+    },
+    {
+        "id": 45,
+        "chatId": "cyberdivers",
+        "from": "SmoothOperator",
+        "content": "мы вообще серьёзно сейчас ахах"
+    },
+    {
+        "id": 46,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "АХАХАХ"
+    },
+    {
+        "id": 47,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "да вы еще увидите, я реально могу это сделать"
+    },
+    {
+        "id": 48,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "братанчик заткнись нахуй"
+    },
+    {
+        "id": 49,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "я ща задохнусь, ты угараешь что ли ахахахах"
+    },
+    {
+        "id": 50,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "ты в топ 10 худших игроков за всё время и говоришь, что можешь что-то взломать? Чё за хуйня",
+        "isReply": 47
+    },
+    {
+        "id": 51,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "мгновенная классика сайбердайверс"
+    },
+    {
+        "id": 52,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "броу",
+        "isReply": 47
+    },
+    {
+        "id": 53,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "чел позёр, лол, скорее всего даже не знает, что такое sqli",
+        "isReply": 47
+    },
+    {
+        "id": 54,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "/post/fake",
+        "isLink": true
+    },
+    {
+        "id": 55,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "Sillygoose228",
+        "content": "?"
+    },
+    {
+        "id": 56,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "это пост с твоего саба"
+    },
+    {
+        "id": 57,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "я репорчу его"
+    },
+    {
+        "id": 58,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "как хороший форумчанин"
+    },
+    {
+        "id": 59,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "Sillygoose228",
+        "content": "эээ ок, сейчас посмотрю"
+    },
+    {
+        "id": 60,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "Sillygoose228",
+        "content": "так, я удалил пост, но тут что-то странное происходит, я не могу найти \"fake_op\" на The Forum, чтобы забанить его в сабе."
+    },
+    {
+        "id": 61,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "эээ, хз, этот пользователь у меня уже отображается как удалённый."
+    },
+    {
+        "id": 62,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "может, админы The Forum уже забанили его, но кэш сайта ещё не обновился."
+    },
+    {
+        "id": 63,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "ну ты знаешь, форум иногда реально лагучий бывает."
+    },
+    {
+        "id": 64,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "Sillygoose228",
+        "content": "да наверно"
+    },
+    {
+        "id": 65,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "Sillygoose228",
+        "content": "еще странно, что сайт был супер лагучим, когда я удалял тот пост"
+    },
+    {
+        "id": 66,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "Sillygoose228",
+        "content": "да, наверно все ок"
+    },
+    {
+        "id": 67,
+        "chatId": "c14a5155-a221-447c-98ed-21b138f468d7",
+        "from": "#main_hero",
+        "content": "ага"
+    },
+    {
+        "id": 68,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "бля это слишком угарно"
+    },
+    {
+        "id": 69,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "можно забанить этого мамкиного хакера?"
+    },
+    {
+        "id": 70,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "просто перестаньте уделять внимание этому клоуну",
+        "isReply": 69
+    },
+    {
+        "id": 71,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "он реально даун, хз"
+    },
+    {
+        "id": 72,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "я взломал саб зеро"
+    },
+    {
+        "id": 73,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "чекайте админов"
+    },
+    {
+        "id": 74,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "что за хуйня, это реально"
+    },
+    {
+        "id": 75,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "да не может быть"
+    },
+    {
+        "id": 76,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "не может быть"
+    },
+    {
+        "id": 77,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "ты ебанутый, ты реально это сделал"
+    },
+    {
+        "id": 78,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "что за хуйня? Как"
+    },
+    {
+        "id": 79,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "просто легенда"
+    },
+    {
+        "id": 80,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "как, блять, ты это сделал"
+    },
+    {
+        "id": 81,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "лол, чё"
+    },
+    {
+        "id": 82,
+        "chatId": "cyberdivers",
+        "from": "SmoothOperator",
+        "content": "из всех людей это сделал @#main_hero, лоол"
+    },
+    {
+        "id": 83,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "да да это был я, просто фишинг и социальная инженерия"
+    },
+    {
+        "id": 84,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "теперь мы можем делать с сабом что угодно, потому что он мой"
+    },
+    {
+        "id": 85,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "я начну там постить, лол"
+    },
+    {
+        "id": 86,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "летс го, присоединяйся"
+    },
+    {
+        "id": 87,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "уже бегу"
+    },
+    {
+        "id": 88,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "почему бы и нет"
+    },
+    {
+        "id": 89,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "тоже"
+    },
+    {
+        "id": 90,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "это мгновенная классика сайбердайверс"
+    },
+    {
+        "id": 91,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "ну да"
+    },
+    {
+        "id": 92,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "я нахуй легенда, похуй, че вы скажете"
+    },
+    {
+        "id": 93,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "если честно, да"
+    },
+    {
+        "id": 94,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "добро пожаловать в зал славы cyberdivers"
+    },
+    {
+        "id": 95,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "можно сделать его модером, пж, модеры?"
+    },
+    {
+        "id": 96,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "чел, всё, что он сделал, это навайбкодил какую-то хуйню и как-то развёл sillygoose228 кликнуть на его херню"
+    },
+    {
+        "id": 97,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "а теперь он ходит тут и пиздит, что это его великое достижение"
+    },
+    {
+        "id": 98,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "типа мы поняли, броу, ты теперь крутой, но бля успокойся, это не настолько круто"
+    },
+    {
+        "id": 99,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "никто не даст ему модерку за это, че прикалываешься что ли лол",
+        "isReply": 95
+    },
+    {
+        "id": 100,
+        "chatId": "cyberdivers",
+        "from": "Three_Squids_In_A_Suit",
+        "content": "да, можно мы уже перестанем спамить об этом?"
+    },
+    {
+        "id": 101,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "чувак, он украл целый сабфорум"
+    },
+    {
+        "id": 102,
+        "chatId": "cyberdivers",
+        "from": "Three_Squids_In_A_Suit",
+        "content": "и чё? мне теперь за это ему отсосать?"
+    },
+    {
+        "id": 103,
+        "chatId": "cyberdivers",
+        "from": "Three_Squids_In_A_Suit",
+        "content": "хакинг был кринжовым ещё когда мне было 12"
+    },
+    {
+        "id": 104,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "и че, тебе сейчас не больше 13"
+    },
+    {
+        "id": 105,
+        "chatId": "cyberdivers",
+        "from": "Three_Squids_In_A_Suit",
+        "content": "пошел нахуй"
+    },
+    {
+        "id": 106,
+        "chatId": "cyberdivers",
+        "from": "SmoothOperator",
+        "content": "это было прикольно, но теперь это если честно кринж"
+    },
+    {
+        "id": 107,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "идите нахуй. Вы все надо мной угарали, а теперь я в одиночку захватил целый сабфорум, и что сделали вы?"
+    },
+    {
+        "id": 108,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "абсолютно, блять, ничего, кроме нытья"
+    },
+    {
+        "id": 109,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "вы просто мне завидуете, потому что я реально смог это провернуть"
+    },
+    {
+        "id": 110,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "оу вау, ты взломал сабфорум, теперь мы можем спамить там любую хуйню"
+    },
+    {
+        "id": 111,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "вот это да"
+    },
+    {
+        "id": 112,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "это должно впечатлить нас?"
+    },
+    {
+        "id": 113,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "ну да"
+    },
+    {
+        "id": 114,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "чел, ты просто безработный кринжовый задрот без друзей, который не смог бы пройти контракт в сайбердайверс даже под дулом пистолета, и щас ты вдруг взломал какой-то сабфорум, и теперь все должны целовать землю под твоими ногами"
+    },
+    {
+        "id": 115,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "этого не произойдет"
+    },
+    {
+        "id": 116,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "что бы ты ни делал, ты всегда будешь кринжовым"
+    },
+    {
+        "id": 117,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "гадем мэн"
+    },
+    {
+        "id": 118,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "это было жестко"
+    },
+    {
+        "id": 119,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "пиздец ты его слил",
+        "isReply": 114
+    },
+    {
+        "id": 120,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 121,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "я?"
+    },
+    {
+        "id": 122,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "иди нахуй, еблан тупорылый"
+    },
+    {
+        "id": 123,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "нет, иди нахуй ты, болван"
+    },
+    {
+        "id": 124,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "ты назвал меня болваном? Я ещё никогда не чувствовал себя менее оскорблённым"
+    },
+    {
+        "id": 125,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "че я то сделал?"
+    },
+    {
+        "id": 126,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 127,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 128,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 129,
+        "chatId": "cyberdivers",
+        "from": "Three_Squids_In_A_Suit",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 130,
+        "chatId": "cyberdivers",
+        "from": "Roman_Roy218",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 131,
+        "chatId": "cyberdivers",
+        "from": "caffeine_up_the_ass",
+        "content": "почему все говорят мне идти нахуй?"
+    },
+    {
+        "id": 132,
+        "chatId": "cyberdivers",
+        "from": "clanker_oil_stain",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 133,
+        "chatId": "cyberdivers",
+        "from": "MironYanch",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 134,
+        "chatId": "cyberdivers",
+        "from": "musky_diver",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 135,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 136,
+        "chatId": "cyberdivers",
+        "from": "pinchIt",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 137,
+        "chatId": "cyberdivers",
+        "from": "ink_and_iron",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 138,
+        "chatId": "cyberdivers",
+        "from": "Sinius",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 139,
+        "chatId": "cyberdivers",
+        "from": "SmoothOperator",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 140,
+        "chatId": "cyberdivers",
+        "from": "DarkSolace",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 141,
+        "chatId": "cyberdivers",
+        "from": "buzzzzz09",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 142,
+        "chatId": "cyberdivers",
+        "from": "do_not_the_dog",
+        "content": "иди нахуй"
+    },
+    {
+        "id": 143,
+        "chatId": "cyberdivers",
+        "from": "john_cyberdiverO7",
+        "content": "@#main_hero, ты же в курсе, что можешь получить бан за кражу аккаунтов других пользователей, да?"
+    },
+    {
+        "id": 144,
+        "chatId": "cyberdivers",
+        "from": "#main_hero",
+        "content": "конечно знаю"
+    }
+]

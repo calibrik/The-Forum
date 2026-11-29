@@ -1,9 +1,9 @@
-import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { db, seedUsers } from '../misc/db';
-import { StoryProvider, useChat, useElementHints, useStory, useStoryFuncs, useStoryInit } from '../providers/StoryProvider';
-import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { StoryProvider, useStory } from '../providers/StoryProvider';
+import { useStoryFuncs } from '../hooks/useStoryFuncs';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { AllTheProvidersForMock, exposedMockRouter } from '../App';
-import hintStyles from "../scss/storyProvider.module.scss";
 import type { ITypingTextBoxHandle } from '../components/TypingTextBox';
 import gsap from 'gsap';
 import { UserProvider, useUserState } from '../providers/UserAuth';
@@ -11,6 +11,13 @@ import { bridge } from '../misc/utils';
 import { ModalsProvider } from '../providers/Modals';
 import { Signup } from '../pages/Signup';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import mockUsers from "../assets/jsons/en/users.json";
+import mockChats from "../assets/jsons/en/chats.json";
+import mockPosts from "../assets/jsons/en/posts.json";
+import mockScript from "../assets/jsons/en/script.json";
+import mockMessages from "../assets/jsons/en/messages.json";
+import mockSubforums from "../assets/jsons/en/subforums.json";
+import { translate } from '../misc/locales';
 
 const mockTypingBox = {
     getTypingTimeline: () => gsap.timeline(),
@@ -31,327 +38,6 @@ function stubGetAnim(getAnim: (...args: never[]) => unknown) {
         fn === getAnim ? Promise.resolve(gsap.timeline()) : realExec(fn, ...args)
     ) as unknown as typeof bridge.exec);
 }
-
-
-describe("test of testing", () => {
-    beforeAll(async () => {
-        await seedUsers();
-    })
-
-    test("test 1", async () => {
-        expect(await db.users.where("nickname").equals("penis").first()).toMatchObject({ nickname: "penis", description: "Secret dev account for testing shit" });
-    })
-})
-
-describe("useChat", () => {
-    describe("addMessageFromUser", () => {
-        test('addMessageFromUser', async () => {
-            const { result } = renderHook(() => useChat(), {
-                wrapper: AllTheProvidersForMock
-            });
-            const content = 'Hello, world!';
-            await result.current.addMessageFromUser(content);
-            const messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(1);
-            expect(messagesBuffer[0].content).toBe(content);
-        });
-    });
-
-    describe("addMessageFromNPC", () => {
-        test('addMessageFromNPC (no time to type)', async () => {
-            const { result } = renderHook(() => useChat(), {
-                wrapper: AllTheProvidersForMock
-            });
-            const content = 'Hello, world!';
-            await result.current.addMessageFromNPC("user1", content);
-            const messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(1);
-            expect(messagesBuffer[0].content).toBe(content);
-        });
-
-        test('addMessageFromNPC (single with time)', async () => {
-            const { result } = renderHook(() => useChat(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            const content = 'Hello, world!';
-            result.current.addMessageFromNPC("user1", content, 1);
-            let messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(0);
-            await vi.advanceTimersByTimeAsync(1000);
-            messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(1);
-            expect(messagesBuffer[0].content).toBe(content);
-        });
-
-        test('addMessageFromNPC (multiple)', async () => {
-            const { result } = renderHook(() => useChat(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
-            const content = 'Hello, world!';
-            result.current.addMessageFromNPC("user1", content, 2);
-            result.current.addMessageFromNPC("user2", content, 1);
-            result.current.addMessageFromNPC("user3", content, 0.5);
-            let messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(0);
-            await vi.advanceTimersByTimeAsync(3000);
-            messagesBuffer = (await db.storyMessagesBuffer.toArray()).sort((a, b) => a.timeSent.getTime() - b.timeSent.getTime());
-            expect(messagesBuffer.length).toBe(3);
-            expect(messagesBuffer[0].from).toBe("user3");
-            expect(messagesBuffer[1].from).toBe("user2");
-            expect(messagesBuffer[2].from).toBe("user1");
-        });
-
-        test('addMessageFromNPC (multiple, with replies)', async () => {
-            const { result } = renderHook(() => useChat(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            const content = 'Hello, world!';
-            result.current.addMessageFromNPC("user1", content, 2);
-            result.current.addMessageFromNPC("user2", content, 1);
-            result.current.addMessageFromNPC("user3", content, 0.5, -2);
-            result.current.addMessageFromNPC("user4", content, 3.5, -3);
-            let messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(0);
-            await vi.advanceTimersByTimeAsync(3500);
-            messagesBuffer = await db.storyMessagesBuffer.toArray();
-            expect(messagesBuffer.length).toBe(4);
-            expect(messagesBuffer.find(m => m.from == "user4")?.isReply).toEqual(messagesBuffer.find(m => m.from == "user1")?.id);
-            expect(messagesBuffer.find(m => m.from == "user3")?.isReply).toEqual(messagesBuffer.find(m => m.from == "user1")?.id);
-        });
-    });
-});
-
-describe("useHints", () => {
-    describe("hintNavPath", () => {
-        test("hintNavPath (/user/main_hero level 2 from /chat, logged in as main_hero)", async () => {
-            const { result } = renderHook(() => {
-                const hints = useElementHints();
-                const userState = useUserState();
-                return { hints, userState };
-            }, {
-                wrapper: AllTheProvidersForMock
-            });
-            result.current.userState.userLoggedIn.current = "main_hero";
-            vi.stubGlobal("location", new URL("http://localhost:3000/chat"))
-            result.current.hints.hintNavPath({ level: 2, user: "main_hero", where: "/user/main_hero" });
-            expect(result.current.hints._getCurrHint?.().current).toEqual(["user-icon-text"]);
-        });
-
-        test("hintNavPath (/user/someone level 2 from /chat, logged in as main_hero)", async () => {
-            const { result } = renderHook(() => {
-                const hints = useElementHints();
-                const userState = useUserState();
-                return { hints, userState };
-            }, {
-                wrapper: AllTheProvidersForMock
-            });
-            result.current.userState.userLoggedIn.current = "main_hero";
-            vi.stubGlobal("location", new URL("http://localhost:3000/chat"))
-            result.current.hints.hintNavPath({ level: 2, user: "main_hero", where: "/user/someone" });
-            expect(result.current.hints._getCurrHint?.().current).toEqual(["header-search", ""]);
-        });
-
-        test("hintNavPath (/user/main_hero/comments level 3 from /user/main_hero)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero"))
-            result.current.hintNavPath({ level: 3, user: "", where: "/user/main_hero/comments" });
-            expect(result.current._getCurrHint?.().current).toEqual(["comments"]);
-        });
-
-        test("hintNavPath (/user/main_hero level 3 from /user/main_hero/comments)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero/comments"))
-            result.current.hintNavPath({ level: 3, user: "", where: "/user/main_hero" });
-            expect(result.current._getCurrHint?.().current).toEqual(["posts"]);
-        });
-
-        test("hintNavPath (/subforum/test/comments level 3 from /subforum/test)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/subforum/test"))
-            result.current.hintNavPath({ level: 3, user: "", where: "/subforum/test/comments" });
-            expect(result.current._getCurrHint?.().current).toEqual(["comments"]);
-        });
-
-        test("hintNavPath (/subforum/test level 2 from /subforum/test2)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/subforum/test2"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/subforum/test" });
-            expect(result.current._getCurrHint?.().current).toEqual(["header-search", ""]);
-        });
-
-        test("hintNavPath (/chat/test level 2 from /chat/test2)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/chat/test2"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/chat/test" });
-            expect(result.current._getCurrHint?.().current).toEqual(["back-text"]);
-        });
-
-        test("hintNavPath (/chat/test level 2 from /chat)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/chat"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/chat/test" });
-            expect(result.current._getCurrHint?.().current).toEqual(["test"]);
-        });
-
-        test("hintNavPath (/chat level 1 from /user/main_hero)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero"))
-            result.current.hintNavPath({ level: 1, user: "", where: "/chat" });
-            expect(result.current._getCurrHint?.().current).toEqual(["menu-icon-text", "chat-menu"]);
-        });
-
-        test("hintNavPath (/user/main_hero level 2 from /user/main_hero/comments)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero/comments"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/user/main_hero" });
-            expect(result.current._getCurrHint?.().current).toEqual([]);
-        });
-
-        test("hintNavPath (/post/p5 level 2 from /user/main_hero)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/post/p5" });
-            expect(result.current._getCurrHint?.().current).toEqual(["p5"]);
-        });
-
-        test("hintNavPath (/user/main_hero level 2 from /post/p5)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/user/main_hero" });
-            expect(result.current._getCurrHint?.().current).toEqual(["back-text"]);
-        });
-
-        test("hintNavPath (/subforum/test level 2 from /post/p5)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/subforum/test" });
-            expect(result.current._getCurrHint?.().current).toEqual(["back-text"]);
-        });
-
-        test("hintNavPath (/chat level 1 from /post/p5)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"))
-            result.current.hintNavPath({ level: 1, user: "", where: "/chat" });
-            expect(result.current._getCurrHint?.().current).toEqual(["menu-icon-text", "chat-menu"]);
-        });
-
-        test("hintNavPath (/post/p4 level 2 from /post/p5)", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"))
-            result.current.hintNavPath({ level: 2, user: "", where: "/post/p4" });
-            expect(result.current._getCurrHint?.().current).toEqual(["back-text"]);
-        });
-
-        test("no nav path overrides from higher levels", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            const hintSpy = vi.spyOn(bridge, "exec");
-            vi.stubGlobal("location", new URL("http://localhost:3000/subforum/test/comments"))
-            result.current.hintNavPath({ level: 3, user: "", where: "/subforum/test" });
-            result.current.hintNavPath({ level: 2, user: "", where: "/subforum/test2" });
-            expect(hintSpy).toHaveBeenCalledTimes(1);
-            const args = hintSpy.mock.calls[0]
-            expect(args[0]).toBe(result.current._hint);
-            expect(args[1]).toBe("posts");
-        });
-
-        test("hintNavPath hints the logout button when the logged in user is wrong", async () => {
-            const { result } = renderHook(() => {
-                const hints = useElementHints();
-                const userState = useUserState();
-                return { hints, userState };
-            }, {
-                wrapper: AllTheProvidersForMock
-            });
-            result.current.userState.userLoggedIn.current = "main_hero";
-            vi.stubGlobal("location", new URL("http://localhost:3000/chat"))
-            result.current.hints.hintNavPath({ level: 2, user: "sillygoose228", where: "/user/sillygoose228" });
-            expect(result.current.hints._getCurrHint?.().current).toEqual(["menu-icon-text", "logout"]);
-        });
-
-        test("hintNavPath uses the normal path hint when the logged in user matches", async () => {
-            const { result } = renderHook(() => {
-                const hints = useElementHints();
-                const userState = useUserState();
-                return { hints, userState };
-            }, {
-                wrapper: AllTheProvidersForMock
-            });
-            result.current.userState.userLoggedIn.current = "sillygoose228";
-            vi.stubGlobal("location", new URL("http://localhost:3000/chat"))
-            result.current.hints.hintNavPath({ level: 2, user: "sillygoose228", where: "/user/sillygoose228" });
-            expect(result.current.hints._getCurrHint?.().current).toEqual(["user-icon-text"]);
-        });
-    });
-
-    describe("hint", () => {
-        test("hinting", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            const { container } = render(
-                <>
-                    <div id="test"></div>
-                    <div id="test-text"></div>
-                </>
-            );
-            result.current._hint?.("test");
-            let div = container.getElementsByClassName(hintStyles.hint);
-            expect(div).not.toBe(undefined);
-            result.current._hint?.("test-text");
-            div = container.getElementsByClassName(hintStyles.hintText);
-            expect(div).not.toBe(undefined);
-            const consoleSpy = vi.spyOn(console, 'error');
-            result.current._hint?.("wrong_id")
-            expect(consoleSpy).toHaveBeenCalledTimes(1);
-        });
-    });
-
-    describe("goBackHint and goForwardHint", () => {
-        test("basic go back and forward on navpath", async () => {
-            const { result } = renderHook(() => useElementHints(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero"))
-            result.current.hintNavPath({ level: 1, user: "", where: "/chat" });
-            expect(result.current._getCurrIndex?.().current).toEqual(0);
-            result.current.goForwardHint("menu-icon-text");
-            expect(result.current._getCurrIndex?.().current).toEqual(1);
-            result.current.goBackwardHint("chat-menu");
-            expect(result.current._getCurrIndex?.().current).toEqual(0);
-        });
-    });
-});
 
 describe("useStoryFuncs", () => {
     describe("resetAnims", () => {
@@ -462,15 +148,24 @@ describe("useStoryFuncs", () => {
                 wrapper: AllTheProvidersForMock
             });
             vi.stubGlobal("location", new URL("http://localhost:3000/subforum/test"));
+            await db.messages.put({ id: 2, from: "npc", content: "hello", chatId: "cyberdivers", timeSent: new Date(0), isVisible: false });
             await db.story.bulkAdd([
-                { id: 1, action: { sendMessageAction: { from: "npc", content: "hello", timeToType: 0 } }, offset: ">" },
+                { id: 1, action: { sendMessageAction: { messageRef: 2, timeToType: 0 } }, offset: ">" },
             ]);
+            await result.current._getChatHook!().setChatHandle({
+                setStringToType: vi.fn(),
+                addTypingUser: vi.fn(),
+                removeTypingUser: vi.fn(),
+                addMessage: vi.fn(),
+                getMessage: vi.fn(),
+                getId: () => "cyberdivers"
+            });
             await result.current._showStory!(1);
-            await waitFor(async () => expect(await db.storyMessagesBuffer.count()).toBe(1));
+            await waitFor(async () => expect(await db.messagesBuffer.count()).toBe(1));
             vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"));
             result.current._getLastExecutedPath!().current = undefined;
             await result.current.resetAnims();
-            expect(await db.storyMessagesBuffer.count()).toBe(0);
+            expect(await db.messagesBuffer.count()).toBe(0);
         });
         test("reset anims keeps the buffers after a navigate false step", async () => {
             const { result } = renderHook(() => useStoryFuncs(), {
@@ -480,13 +175,13 @@ describe("useStoryFuncs", () => {
             await db.story.bulkAdd([
                 { id: 1, action: { navigateAction: { dest: { where: "/post/p4", level: 2, user: "", from: { level: 2, user: "", where: "/subforum/test" } }, navigate: false } }, offset: ">" },
             ]);
-            await db.storyMessagesBuffer.put({ id: 1, from: "npc", content: "hello", timeSent: new Date(), chatId: "cyberdivers" });
+            await db.messagesBuffer.put({ id: 1, from: "npc", content: "hello", timeSent: new Date(), chatId: "cyberdivers" });
             await result.current._showStory!(1);
             await waitFor(() => expect(result.current._getLocationRef!().current).toBeDefined());
             vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero"));
             result.current._getLastExecutedPath!().current = undefined;
             await result.current.resetAnims();
-            expect(await db.storyMessagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, isPreserved: true })]);
+            expect(await db.messagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, isPreserved: true })]);
         });
         test("reset anims keeps the buffers after a navigate true step", async () => {
             const { result } = renderHook(() => useStory()._getStoryHook!(), {
@@ -496,26 +191,26 @@ describe("useStoryFuncs", () => {
             await db.story.bulkAdd([
                 { id: 1, action: { navigateAction: { dest: { where: "/user/penis", level: 2, user: "" }, navigate: true } }, offset: ">" },
             ]);
-            await db.storyMessagesBuffer.put({ id: 1, from: "npc", content: "hello", timeSent: new Date(), chatId: "cyberdivers" });
+            await db.messagesBuffer.put({ id: 1, from: "npc", content: "hello", timeSent: new Date(), chatId: "cyberdivers" });
             await result.current!._showStory!(1);
             await waitFor(() => expect(exposedMockRouter?.state.location.pathname).toEqual("/user/penis"));
-            expect(await db.storyMessagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, isPreserved: true })]);
+            expect(await db.messagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, isPreserved: true })]);
         });
         test("reset anims keeps only the buffers preserved by the navigate action", async () => {
             const { result } = renderHook(() => useStoryFuncs(), {
                 wrapper: AllTheProvidersForMock
             });
             vi.stubGlobal("location", new URL("http://localhost:3000/subforum/test"));
-            await db.storyMessagesBuffer.put({ id: 1, from: "npc", content: "hello", timeSent: new Date(), chatId: "cyberdivers" });
+            await db.messagesBuffer.put({ id: 1, from: "npc", content: "hello", timeSent: new Date(), chatId: "cyberdivers" });
             await result.current._processAction!({ navigateAction: { dest: { where: "/post/p4", level: 2, user: "" }, navigate: false } }, 10);
-            expect(await db.storyMessagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, isPreserved: true })]);
-            await db.storyMessagesBuffer.put({ id: 2, from: "npc", content: "bye", timeSent: new Date(), chatId: "cyberdivers" });
+            expect(await db.messagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, isPreserved: true })]);
+            await db.messagesBuffer.put({ id: 2, from: "npc", content: "bye", timeSent: new Date(), chatId: "cyberdivers" });
             vi.stubGlobal("location", new URL("http://localhost:3000/user/main_hero"));
             result.current._getLastExecutedPath!().current = undefined;
             await result.current.resetAnims();
-            expect(await db.storyMessagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, content: "hello", isPreserved: true })]);
+            expect(await db.messagesBuffer.toArray()).toEqual([expect.objectContaining({ id: 1, content: "hello", isPreserved: true })]);
             await result.current._getBuffersHook!().resetBuffers();
-            expect(await db.storyMessagesBuffer.count()).toBe(0);
+            expect(await db.messagesBuffer.count()).toBe(0);
         });
     });
 
@@ -576,11 +271,11 @@ describe("useStoryFuncs", () => {
             // drive the playhead exactly onto the navigate action
             const navigateAt = masterRef.current?.getChildren()[0]?.endTime() ?? 0;
             masterRef.current?.totalTime(navigateAt);
-            // the memory router doesn't touch window.location — simulate the browser's location change
+            // the memory router doesn't touch window.location â€” simulate the browser's location change
             vi.stubGlobal("location", new URL("http://localhost:3000/chat"));
 
-            // page A's showStory resolves only after its continuation ran (tl.progress(1) → `await master`),
-            // which happens in microtasks — before React mounts the new page (a macrotask), so recovery
+            // page A's showStory resolves only after its continuation ran (tl.progress(1) â†’ `await master`),
+            // which happens in microtasks â€” before React mounts the new page (a macrotask), so recovery
             // cannot have fired yet.
             await p;
             expect(setNavHintSpy).toHaveBeenCalled();
@@ -589,7 +284,7 @@ describe("useStoryFuncs", () => {
 
             await waitFor(() => expect(exposedMockRouter?.state.location.pathname).toEqual("/chat"));
 
-            // the real /chat page mounts → storyInit → recoverStoryOnPage → showStory(3).
+            // the real /chat page mounts â†’ storyInit â†’ recoverStoryOnPage â†’ showStory(3).
             await waitFor(() => {
                 const master = masterRef.current;
                 if (master)
@@ -710,9 +405,9 @@ describe("useStoryFuncs", () => {
                 wrapper: AllTheProvidersForMock
             });
             const addMessageSpy = vi.spyOn(result.current!._getChatHook!(), "addMessageFromNPC");
-            const action = { from: "npc", content: "hello", timeToType: 1 };
+            const action = { messageRef: 42, timeToType: 1 };
             await result.current!._processAction!({ sendMessageAction: action }, 10);
-            expect(addMessageSpy).toHaveBeenCalledWith("npc", "hello", 1, undefined);
+            expect(addMessageSpy).toHaveBeenCalledWith(42, 1);
         });
         test("promptMessage action", async () => {
             const { result } = renderHook(() => useStory()._getStoryHook!(), {
@@ -720,26 +415,9 @@ describe("useStoryFuncs", () => {
             });
             const storyHintSpy = vi.spyOn(result.current!._getHintHook!(), "setStoryHint");
             const promptSpy = vi.spyOn(result.current!._getChatHook!(), "promptMessage");
-            await result.current!._processAction!({ promptMessageAction: { content: "test prompt" } }, 10);
+            await result.current!._processAction!({ promptMessageAction: { messageRef: 5 } }, 10);
             expect(storyHintSpy).toHaveBeenCalledWith(["chat-input", "chat-send"], false);
-            expect(promptSpy).toHaveBeenCalledWith("test prompt");
-        });
-        test("promptMessage action (isLink)", async () => {
-            const { result } = renderHook(() => useStory()._getStoryHook!(), {
-                wrapper: AllTheProvidersForMock
-            });
-            vi.stubGlobal("location", new URL("http://localhost:3000/post/p5"));
-            const promptSpy = vi.spyOn(result.current!._getChatHook!(), "promptMessage");
-            await result.current!._processAction!({ promptMessageAction: { content: "/post/fake", isLink: true } }, 10);
-            expect(promptSpy).toHaveBeenCalledWith("http://localhost:3000/post/fake");
-        });
-        test("promptMessage action (isLink false)", async () => {
-            const { result } = renderHook(() => useStory()._getStoryHook!(), {
-                wrapper: AllTheProvidersForMock
-            });
-            const promptSpy = vi.spyOn(result.current!._getChatHook!(), "promptMessage");
-            await result.current!._processAction!({ promptMessageAction: { content: "test prompt", isLink: false } }, 10);
-            expect(promptSpy).toHaveBeenCalledWith("test prompt");
+            expect(promptSpy).toHaveBeenCalledWith(5);
         });
     });
 
@@ -1195,7 +873,11 @@ describe("useStoryFuncs", () => {
             expect(scriptlinesAfter.find(s => s.storyline?.content === `I am ${newNick}.`)).toBeDefined();
             expect(scriptlinesAfter.find(s => s.action?.navigateAction?.dest?.where === `/user/${newNick}`)).toBeDefined();
             expect(scriptlinesAfter.find(s => s.action?.saveAction?.dest?.where === `/user/${newNick}`)).toBeDefined();
-            expect(scriptlinesAfter.find(s => s.addParallelExec?.name === "zeroNews")?.addParallelExec?.branches[0][0]?.action?.sendMessageAction?.from).toBe("clanker_oil_stain");
+            expect(scriptlinesAfter.find(s => s.addParallelExec?.name === "zeroNews")?.addParallelExec?.branches[0][0]?.action?.sendMessageAction?.messageRef).toBeDefined();
+
+            const messagesAfter = await db.messages.toArray();
+            expect(messagesAfter.find(m => m.from === newNick && m.content === "what's up")).toBeDefined();
+            expect(messagesAfter.find(m => m.from === "#main_hero")).toBeUndefined();
 
             const usersAfter = await db.users.toArray();
             expect(usersAfter.find(u => u.savedStoryId != undefined)?.nickname).toBe(newNick);
@@ -1203,7 +885,9 @@ describe("useStoryFuncs", () => {
 
             const chatsAfter = await db.chats.toArray();
             expect(chatsAfter.find(c => c.id === "cyberdivers")?.owner).toEqual([newNick]);
-            expect(chatsAfter.find(c => c.id === "cyberdivers")?.pregenMessages[0].from).toBe(`pinchIt`);
+            const pregen = chatsAfter.find(c => c.id === "cyberdivers")?.pregenMessages[0];
+            expect(pregen?.messageRef).toBe(1);
+            expect((await db.messages.get(pregen!.messageRef))?.from).toBe(`pinchIt`);
 
             const subforumsAfter = await db.subforums.toArray();
             expect(subforumsAfter.find(s => s.id === 1)?.admin).toBe("john_cyberdiverO7");
@@ -1235,14 +919,15 @@ describe("useStoryFuncs", () => {
                 wrapper: AllTheProvidersForMock
             });
             await result.current!._customizeStory!("FirstHero");
-            const counts = await Promise.all([db.story.count(), db.users.count(), db.posts.count(), db.subforums.count(), db.chats.count()]);
+            const counts = await Promise.all([db.story.count(), db.users.count(), db.posts.count(), db.subforums.count(), db.chats.count(), db.messages.count()]);
 
             await Promise.all([
                 db.story.put({ id: 9999, offset: ">" }),
                 db.users.put({ id: 9999, nickname: "ghost" }),
                 db.posts.put({ id: "ghost", author: "ghost", subforum: "cyberdivers", title: "ghost", content: "ghost", likes: 0, comments: 0, views: 0, commentsDetailed: [], dateCreated: new Date() }),
                 db.subforums.put({ id: 9999, name: "ghost", followers: 0, description: "ghost", imageName: "ghost", admin: "ghost", mods: [], members: ["ghost"] }),
-                db.chats.put({ id: "ghost", owner: ["ghost"], type: "gc", pregenMessages: [], isRead: false, initTimeDiff: 0 })
+                db.chats.put({ id: "ghost", owner: ["ghost"], type: "gc", pregenMessages: [], isRead: false, initTimeDiff: 0 }),
+                db.messages.put({ id: 9999, from: "ghost", content: "ghost", chatId: "ghost", timeSent: new Date(), isVisible: false })
             ]);
             await result.current!._customizeStory!("SecondHero");
 
@@ -1251,11 +936,12 @@ describe("useStoryFuncs", () => {
             expect(await db.posts.where("author").equals("ghost").count()).toBe(0);
             expect(await db.subforums.where("name").equals("ghost").count()).toBe(0);
             expect(await db.chats.where("owner").equals("ghost").count()).toBe(0);
-            expect(await Promise.all([db.story.count(), db.users.count(), db.posts.count(), db.subforums.count(), db.chats.count()])).toEqual(counts);
+            expect(await db.messages.where("id").equals(9999).count()).toBe(0);
+            expect(await Promise.all([db.story.count(), db.users.count(), db.posts.count(), db.subforums.count(), db.chats.count(), db.messages.count()])).toEqual(counts);
         });
     });
     describe("createUser", () => {
-        test("createUser should update user, clear story messages, and populate chat messages", async () => {
+        test("createUser should update user, reset messages, and make pregen messages visible", async () => {
             const { result } = renderHook(() => ({
                 storyFuncs: useStory()._getStoryHook!(),
             }), {
@@ -1268,102 +954,197 @@ describe("useStoryFuncs", () => {
             const customizeStorySpy = vi.spyOn(bridge, 'exec');
             const collectionProto = Object.getPrototypeOf(db.users.where("savedStoryId").aboveOrEqual(0));
             const dbUsersModifySpy = vi.spyOn(collectionProto, "modify");
-            const dbStoryMessagesClearSpy = vi.spyOn(db.storyMessages, "clear");
-            const chatAddMessagesToDbSpy = vi.spyOn(result.current.storyFuncs!._getChatHook!(), 'addMessagesToDb');
+            const dbMessagesClearSpy = vi.spyOn(db.messages, "clear");
 
             vi.useFakeTimers({ toFake: ['Date'] });
             const createdAt = new Date();
             await result.current.storyFuncs!.createUser(newNickname, newPassword);
             expect(customizeStorySpy).toHaveBeenCalledWith(result.current.storyFuncs!._customizeStory, newNickname);
-            expect(dbUsersModifySpy).toHaveBeenCalledWith({ password: newPassword, savedStoryId: 1 });
-            expect(dbStoryMessagesClearSpy).toHaveBeenCalled();
-            const chatsAmount = await db.chats.count();
-            expect(chatAddMessagesToDbSpy).toHaveBeenCalledTimes(chatsAmount);
+            expect(dbMessagesClearSpy).toHaveBeenCalled();
 
-            const message = await db.storyMessages.where("chatId").equals("cyberdivers").first();
             const chat = await db.chats.where("id").equals("cyberdivers").first();
+            const pregen = chat!.pregenMessages[0];
+            const message = await db.messages.get(pregen.messageRef);
             const expectedDate = new Date(createdAt)
-            expectedDate.setMinutes(createdAt.getMinutes() + chat!.initTimeDiff + chat!.pregenMessages[0].timeDiff);
+            expectedDate.setMinutes(createdAt.getMinutes() + chat!.initTimeDiff + pregen.timeDiff);
             expect(message!.timeSent).toEqual(expectedDate);
+            expect(message!.isVisible).toBe(true);
+            expect(await db.messages.filter((m) => !m.isVisible).count()).toBeGreaterThan(0);
+            expect(dbUsersModifySpy).toHaveBeenCalledWith({ password: newPassword, savedStoryId: 1 });
         });
     });
-});
+    describe("setLocale", () => {
+        afterEach(() => {
+            localStorage.removeItem("locale");
+        });
 
-describe("storyInit", () => {
-    test("regular flow", async () => {
-        const mountResetSpy = vi.spyOn(gsap, "set");
-        const { result } = renderHook(() => {
-            const story = useStory();
-            const userState = useUserState();
-            return { story, userState }
-        }, {
-            wrapper: AllTheProvidersForMock
+        test("changes only the locale when no user has savedStoryId > 0", async () => {
+            localStorage.removeItem("locale");
+            const { result } = renderHook(() => useStory()._getStoryHook!(), {
+                wrapper: AllTheProvidersForMock
+            });
+            await db.story.put({ id: 1, storyline: { content: "custom", speed: "fast", typingBoxId: "nar1" }, offset: ">" });
+            const dispatchSpy = vi.spyOn(window, "dispatchEvent");
+
+            await act(async () => {
+                await result.current!.setLocale("ru");
+            });
+
+            expect(localStorage.getItem("locale")).toBe("ru");
+            expect(result.current!.locale).toBe("ru");
+            expect((await db.story.get(1))?.storyline?.content).toBe("custom");
+            expect(dispatchSpy.mock.calls.some((c) => (c[0] as Event).type === "translationStart")).toBe(false);
+            expect(dispatchSpy.mock.calls.some((c) => (c[0] as Event).type === "translationEnd")).toBe(false);
         });
-        await waitFor(() => expect(mountResetSpy.mock.calls.some((c) => String(c[0]).includes("#effectOverlay"))).toBe(true));
-        mountResetSpy.mockRestore();
-        const gsapSetSpy = vi.spyOn(gsap, "set");
-        const callsSpy = vi.spyOn(bridge, "exec");
-        result.current!.userState!.isRealLoggedIn.current = true;
-        result.current!.userState!.userLoggedIn.current = "main_hero";
-        exposedMockRouter?.navigate("/login");
-        await waitFor(() => {
-            expect(callsSpy.mock.calls.find((v) => v[0].name === result.current.story.recoverStoryOnPage.name)).not.toBeUndefined();
-            expect(gsapSetSpy.mock.calls.filter((c) => String(c[0]).includes("#effectOverlay")).length).toBe(1);
-        })
-        
-    });
-    test("check order", async () => {
-        const { result } = renderHook(() => {
-            const storyInit = useStoryInit();
-            const userState = useUserState();
-            return { storyInit, userState }
-        }, {
-            wrapper: AllTheProvidersForMock
+
+        test("retranslates the tables, keeps runtime data and replaces the hero nickname", async () => {
+            localStorage.removeItem("locale");
+            const { result } = renderHook(() => useStory()._getStoryHook!(), {
+                wrapper: AllTheProvidersForMock
+            });
+            const nickname = "TestHero";
+            await result.current!._customizeStory!(nickname);
+
+            const markerDate = new Date("2020-01-02T03:04:05.000Z");
+            const staleScript = (await db.story.filter((s) => s.storyline?.typingBoxId === "nar1").first())!;
+            const expectedStoryContent = (mockScript as { storyline?: { content: string } }[])[staleScript.id - 1].storyline!.content;
+            const expectedMessageContent = mockMessages[0].content;
+            const expectedBufferMessageContent = mockMessages[1].content;
+            const expectedHeroDescription = (mockUsers as { nickname: string; description?: string }[]).find((u) => u.nickname === "#main_hero")!.description;
+            const expectedChatName = mockChats[0].name;
+            const expectedSubforumDescription = mockSubforums[0].description;
+            const hero = (await db.users.where("nickname").equals(nickname).first())!;
+
+            await db.users.where("nickname").equals(nickname).modify({ savedStoryId: 46, password: "pw", description: "STALE" });
+            await db.story.put({ ...staleScript, storyline: { ...staleScript.storyline!, content: "STALE" } });
+            await db.messages.put({ ...(await db.messages.get(1))!, content: "STALE", timeSent: markerDate, isVisible: true, isReply: 3 });
+            await db.posts.put({ ...(await db.posts.get("p1"))!, title: "STALE", content: "STALE", isVisible: false, dateCreated: markerDate, likes: 777 });
+            await db.subforums.put({ ...(await db.subforums.get(1))!, description: "STALE", members: ["marker"] });
+            await db.chats.put({ ...(await db.chats.get("cyberdivers"))!, name: "STALE", isRead: true });
+            await db.messagesBuffer.put({ ...(await db.messages.get(2))!, content: "STALE", timeSent: markerDate, isVisible: true });
+            await db.usersBuffer.put({ ...hero, description: "STALE", password: "pw", savedStoryId: 46 });
+
+            const dispatchSpy = vi.spyOn(window, "dispatchEvent");
+            await act(async () => {
+                await result.current!.setLocale("ru");
+            });
+
+            expect(localStorage.getItem("locale")).toBe("ru");
+            expect(result.current!.locale).toBe("ru");
+            expect(dispatchSpy.mock.calls.some((c) => (c[0] as Event).type === "translationStart")).toBe(true);
+            expect(dispatchSpy.mock.calls.some((c) => (c[0] as Event).type === "translationEnd")).toBe(true);
+            expect(dispatchSpy.mock.calls.some((c) => (c[0] as Event).type === "storyHintText")).toBe(false);
+            expect(await db.story.count()).toBe(mockScript.length);
+            expect((await db.story.get(staleScript.id))?.storyline?.content).toBe(expectedStoryContent);
+            expect((await db.story.toArray()).find((s) => s.storyline?.content === `I am ${nickname}.`)).toBeDefined();
+
+            const translatedMessage = (await db.messages.get(1))!;
+            expect(translatedMessage.content).toBe(expectedMessageContent);
+            expect(translatedMessage.timeSent).toEqual(markerDate);
+            expect(translatedMessage.isVisible).toBe(true);
+            expect(translatedMessage.isReply).toBe(3);
+
+            const translatedBufferMessage = (await db.messagesBuffer.get(2))!;
+            expect(translatedBufferMessage.content).toBe(expectedBufferMessageContent);
+            expect(translatedBufferMessage.timeSent).toEqual(markerDate);
+            expect(translatedBufferMessage.isVisible).toBe(true);
+
+            const translatedPost = (await db.posts.get("p1"))!;
+            expect(translatedPost.title).toBe(mockPosts[0].title);
+            expect(translatedPost.content).toBe(mockPosts[0].content);
+            expect(translatedPost.isVisible).toBe(false);
+            expect(translatedPost.dateCreated).toEqual(markerDate);
+            expect(translatedPost.likes).toBe(777);
+
+            const translatedUser = (await db.users.get(hero.id))!;
+            expect(translatedUser.description).toBe(expectedHeroDescription);
+            expect(translatedUser.nickname).toBe(nickname);
+            expect(translatedUser.password).toBe("pw");
+            expect(translatedUser.savedStoryId).toBe(46);
+
+            const bufferedUser = (await db.usersBuffer.get(hero.id))!;
+            expect(bufferedUser.description).toBe(expectedHeroDescription);
+            expect(bufferedUser.password).toBe("pw");
+            expect(bufferedUser.savedStoryId).toBe(46);
+
+            const translatedSubforum = (await db.subforums.get(1))!;
+            expect(translatedSubforum.description).toBe(expectedSubforumDescription);
+            expect(translatedSubforum.members).toEqual(["marker"]);
+
+            const translatedChat = (await db.chats.get("cyberdivers"))!;
+            expect(translatedChat.name).toBe(expectedChatName);
+            expect(translatedChat.isRead).toBe(true);
         });
-        const callsSpy = vi.spyOn(bridge, "exec");
-        await db.users.add({ nickname: "main_hero" });
-        result.current!.userState!.isRealLoggedIn.current = true;
-        result.current!.userState!.userLoggedIn.current = "main_hero";
-        exposedMockRouter?.navigate("/user/main_hero/comments");
-        await waitFor(() => {
-            const level3 = callsSpy.mock.calls.findIndex((v) => v[0].name === result.current.storyInit.name && v[1] == 3);
-            const level2 = callsSpy.mock.calls.findIndex((v) => v[0].name === result.current.storyInit.name && v[1] == 2);
-            expect(level3).not.toBe(-1);
-            expect(level2).not.toBe(-1);
-            expect(level3).toBeLessThan(level2);
-        })
-    });
-    test("resets the anims once per path before recovering the page", async () => {
-        const mountResetSpy = vi.spyOn(gsap, "set");
-        const { result } = renderHook(() => {
-            const story = useStory();
-            const userState = useUserState();
-            return { story, userState }
-        }, {
-            wrapper: AllTheProvidersForMock
+
+        test("refreshes the displayed nav hint from the retranslated story for a real logged-in player", async () => {
+            localStorage.removeItem("locale");
+            const { result } = renderHook(() => ({
+                storyHook: useStory()._getStoryHook!(),
+                userState: useUserState(),
+            }), {
+                wrapper: AllTheProvidersForMock
+            });
+            const nickname = "TestHero";
+            await result.current.storyHook!._customizeStory!(nickname);
+            await db.users.where("nickname").equals(nickname).modify({ savedStoryId: 46 });
+            result.current.userState.isRealLoggedIn.current = true;
+            result.current.userState.userLoggedIn.current = nickname;
+
+            const navIndex = (mockScript as { action?: { navigateAction?: unknown }; hint?: string }[])
+                .findIndex((s) => s.action?.navigateAction && s.hint && !s.hint.includes("#main_hero"));
+            const navId = navIndex + 1;
+            result.current.storyHook!._getPageStoryIdRef!().current = navId + 1;
+            await db.story.put({ ...(await db.story.get(navId))!, hint: "STALE HINT" });
+
+            const setNavHintSpy = vi.spyOn(result.current.storyHook!._getObjectiveHintsHook!(), "setNavHint");
+            const hintDetails: string[] = [];
+            const onHintText = (e: Event) => hintDetails.push((e as CustomEvent<string>).detail);
+            window.addEventListener("storyHintText", onHintText);
+
+            await act(async () => {
+                await result.current.storyHook!.setLocale("ru");
+            });
+
+            const expectedHint = (mockScript as { hint?: string }[])[navIndex].hint;
+            expect(setNavHintSpy).toHaveBeenCalledWith(expectedHint);
+            expect(hintDetails).toContain(expectedHint);
+            expect(hintDetails).not.toContain("STALE HINT");
+
+            window.removeEventListener("storyHintText", onHintText);
         });
-        await waitFor(() => expect(mountResetSpy.mock.calls.some((c) => String(c[0]).includes("#effectOverlay"))).toBe(true));
-        mountResetSpy.mockRestore();
-        await db.users.add({ nickname: "main_hero" });
-        result.current!.userState!.isRealLoggedIn.current = true;
-        result.current!.userState!.userLoggedIn.current = "main_hero";
-        const seq: string[] = [];
-        const realExec = bridge.exec as unknown as (...args: unknown[]) => unknown;
-        const realSet = gsap.set as unknown as (...args: unknown[]) => unknown;
-        vi.spyOn(bridge, "exec").mockImplementation((async (fn: (...a: unknown[]) => unknown, ...args: unknown[]) => {
-            if (fn.name === result.current!.story.recoverStoryOnPage.name)
-                seq.push("recover");
-            return realExec(fn, ...args);
-        }) as unknown as typeof bridge.exec);
-        vi.spyOn(gsap, "set").mockImplementation(((targets: unknown, ...args: unknown[]) => {
-            if (String(targets).includes("#effectOverlay"))
-                seq.push("reset");
-            return realSet(targets, ...args);
-        }) as unknown as typeof gsap.set);
-        exposedMockRouter?.navigate("/user/main_hero/comments");
-        await waitFor(() => expect(seq.filter((v) => v === "recover").length).toBe(2));
-        expect(seq.filter((v) => v === "reset").length).toBe(1);
-        expect(seq.indexOf("reset")).toBeLessThan(seq.indexOf("recover"));
+
+        test("uses the translated nav hint fallback when the current line has no hint", async () => {
+            localStorage.removeItem("locale");
+            const { result } = renderHook(() => ({
+                storyHook: useStory()._getStoryHook!(),
+                userState: useUserState(),
+            }), {
+                wrapper: AllTheProvidersForMock
+            });
+            const nickname = "TestHero";
+            await result.current.storyHook!._customizeStory!(nickname);
+            await db.users.where("nickname").equals(nickname).modify({ savedStoryId: 46 });
+            result.current.userState.isRealLoggedIn.current = true;
+            result.current.userState.userLoggedIn.current = nickname;
+
+            const noHintIndex = (mockScript as { hint?: string }[]).findIndex((s) => !s.hint);
+            result.current.storyHook!._getPageStoryIdRef!().current = noHintIndex + 2;
+
+            const setNavHintSpy = vi.spyOn(result.current.storyHook!._getObjectiveHintsHook!(), "setNavHint");
+            const hintDetails: string[] = [];
+            const onHintText = (e: Event) => hintDetails.push((e as CustomEvent<string>).detail);
+            window.addEventListener("storyHintText", onHintText);
+
+            await act(async () => {
+                await result.current.storyHook!.setLocale("ru");
+            });
+
+            const fallback = translate("ru", "story.navHintFallback");
+            expect(setNavHintSpy).toHaveBeenCalledWith(fallback);
+            expect(hintDetails).toContain(fallback);
+
+            window.removeEventListener("storyHintText", onHintText);
+        });
     });
 });
 describe("isOnLocation", () => {
@@ -1477,15 +1258,13 @@ describe("taken nickname", () => {
                 path: "/",
                 Component: StoryProvider,
                 children: [
-                    { path: "/", Component: Signup }
+                    { path: "/", element: <ModalsProvider><Signup /></ModalsProvider> }
                 ]
             }
         ], { initialEntries: ["/"] });
         const { container } = render(
             <UserProvider>
-                <ModalsProvider>
-                    <RouterProvider router={router} />
-                </ModalsProvider>
+                <RouterProvider router={router} />
             </UserProvider>
         );
         fireEvent.change(container.querySelector("input[name='nickname']")!, { target: { value: "penis" } });

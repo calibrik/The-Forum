@@ -2,7 +2,7 @@ import { useEffect, useState, type FC } from "react";
 import styles from "../scss/sub-userPostsPage.module.scss"
 import { Post } from "../components/Post";
 import { Spinner } from "../components/Spinner";
-import { useStoryInit } from "../providers/StoryProvider";
+import { useStoryInit } from "../hooks/useStoryInit";
 import { db, type IPost, type ISubforum } from "../misc/db";
 import { useOutletContext, useParams } from "react-router";
 import { bridge } from "../misc/utils";
@@ -22,7 +22,14 @@ export const SubforumPosts: FC<ISubforumPostsProps> = (_) => {
             db.postsBuffer.where("subforum").equals(name ?? "").toArray(),
             db.posts.where("subforum").equals(name ?? "").toArray()
         ]);
-        setPosts([...buffered, ...saved].sort((a, b) => b.dateCreated.getTime() - a.dateCreated.getTime()));
+        const postsMap = new Map<string, IPost>();
+        for (const post of saved) {
+            if (post.isVisible !== false)
+                postsMap.set(post.id, post);
+        }
+        for (const post of buffered)
+            postsMap.set(post.id, post);
+        setPosts(Array.from(postsMap.values()).sort((a, b) => b.dateCreated.getTime() - a.dateCreated.getTime()));
     }
 
     useEffect(() => {

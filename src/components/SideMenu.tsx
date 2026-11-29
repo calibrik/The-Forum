@@ -3,6 +3,7 @@ import { Home, Chat, Gear, Leave, QuestionHint } from "./Icons";
 import styles from "../scss/sideMenu.module.scss";
 import { useNavigate } from "react-router";
 import { useStory } from "../providers/StoryProvider";
+import { useUserState } from "../providers/UserAuth";
 
 interface ISideMenuProps { };
 
@@ -12,6 +13,8 @@ export const SideMenu: FC<ISideMenuProps> = (_) => {
     let navigate = useNavigate();
     const sideMenuRef = useRef<HTMLDivElement>(null);
     const story = useStory();
+    const userState = useUserState();
+    const { t } = story;
 
     function onNavigate(e: React.MouseEvent<HTMLDivElement>, dest?: string) {
         e.preventDefault();
@@ -75,22 +78,22 @@ export const SideMenu: FC<ISideMenuProps> = (_) => {
         <div tabIndex={-1} onBlur={onBlur} ref={sideMenuRef} className={`${styles.container} ${isOpen ? styles.open : styles.close}`}>
             <div onClick={(e) => onNavigate(e)} className={styles.itemDiv}>
                 <Home className={styles.icon} />
-                <span className={styles.itemName}>Home</span>
+                <span className={styles.itemName}>{t("sideMenu.home")}</span>
             </div>
             <div onClick={(e) => onNavigate(e, "/chat")} id="chat-menu" className={styles.itemDiv}>
                 <Chat className={styles.icon} />
-                <span className={styles.itemName}>Chats</span>
+                <span className={styles.itemName}>{t("sideMenu.chats")}</span>
             </div>
-            <div onClick={(e) => onNavigate(e)} className={styles.itemDiv}>
+            <div onClick={(e) => onNavigate(e, `/user/${userState.userLoggedIn.current}/settings`)} className={styles.itemDiv}>
                 <Gear className={styles.icon} />
-                <span className={styles.itemName}>Settings</span>
+                <span className={styles.itemName}>{t("common.settings")}</span>
             </div>
             {hintText ?
                 <div className={styles.hintDiv}>
                     <div className={styles.hintHeader}>
                         <QuestionHint className={styles.hintIcon} />
                         <div className={styles.hintTexts}>
-                            <span className={styles.hintLabel}>Current objective:</span>
+                            <span className={styles.hintLabel}>{t("sideMenu.currentObjective")}</span>
                             <span className={styles.hintText}>{hintText}</span>
                         </div>
                     </div>
@@ -98,11 +101,11 @@ export const SideMenu: FC<ISideMenuProps> = (_) => {
                 : ""}
             <div onClick={onLogout} id="logout" className={`${styles.itemDiv} ${styles.leaveDiv}`}>
                 <Leave className={styles.icon} />
-                <span className={styles.itemName}>Log Out</span>
+                <span className={styles.itemName}>{t("sideMenu.logOut")}</span>
             </div>
             <div onClick={onRealLogout} className={`${styles.itemDiv} ${styles.quitDiv}`}>
                 <Leave className={styles.icon} />
-                <span className={styles.itemName}>Quit game</span>
+                <span className={styles.itemName}>{t("sideMenu.quitGame")}</span>
             </div>
         </div>
     );
