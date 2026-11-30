@@ -1,0 +1,10 @@
+# The Forum
+
+> Interactive narrative forum, chat, and terminal web application built with React, TypeScript, GSAP, and Dexie.
+
+## Core Views
+- [Home / Welcome](http://the-forum.netlify.app/): Entry screen and story initialization.
+- [Subforums](http://the-forum.netlify.app/subforums): Browse subforums, posts, and threads.
+- [Subforums](http://the-forum.netlify.app/users): Users' profile pages.
+- [Chat](http://the-forum.netlify.app/chat): Interactive chats and group chats.
+- [Settings](http://the-forum.netlify.app/settings): Localization and application preferences.

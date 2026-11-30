@@ -28,10 +28,10 @@ export const Layout: FC<ILayoutProps> = (_) => {
             <div className={styles.containerFullWindow}>
                 <SideMenu />
                 <ModalsProvider>
-                    <div className={styles.containerMain}>
+                    <main className={styles.containerMain}>
                         <Outlet />
                         <ScrollRestoration />
-                    </div>
+                    </main>
                 </ModalsProvider>
             </div>
         </div>
